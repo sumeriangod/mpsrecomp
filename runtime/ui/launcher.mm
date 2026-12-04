@@ -1072,6 +1072,11 @@ extern "C" void launcher_run(const char *root) {
     float style_scale = -1;
 
     bool ready_at_start = !launcher_needed(root, false);  // (back here from the game: everything is there)
+    // Only the game code is out of date (an update changed what it is built from, as 0.2.4 did): the files and fonts are
+    // set up, and a player who set up through another launcher has no paths here to choose - rebuild it right away,
+    // then the game starts by itself
+    bool code_only = !ready_at_start && game_files_ok(root) && fonts_ok() && !gamelib_present(root);
+    if (code_only) LOG("[launcher] the game code is out of date: rebuilding it\n");
     bool play = false, quit = false;
     int frame = 0, shot_n = 0, last_shot_key = -1;
     double last_shot_t = 0;
@@ -1328,6 +1333,7 @@ extern "C" void launcher_run(const char *root) {
 #endif
                 bool go = big_button(label, (can_start || files_ready) && !ios_busy, 320 * s, bh);
                 if (autof && frame == 45 && (can_start || files_ready) && !ios_busy) go = true;  // (test: as if pressed)
+                if (code_only && frame == 2 && !ios_busy) go = true;  // (once: a failure stays on its page)
                 if (go) {
                     config_save();
                     g_cancel = false;
