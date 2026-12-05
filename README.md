@@ -1,5 +1,7 @@
 # MPS Recomp
 
+<a href="https://recomplauncher.com/game/mpsrecomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A native Windows port of **Mario Party Superstars** (v1.1.1 or v1.1.0, title 01006FE013472000), made by **static
 recompilation**. The game's AArch64 code (its executable and its 126 NROs) is translated to C ahead of time and
 compiled for your machine. A native runtime stands in for the Switch's system services, and the game's graphics run
