@@ -32,7 +32,7 @@ them, recompiles the game code on your computer, and then runs it.
 
    | System | Package | Also needs |
    |---|---|---|
-   | Windows 10 / 11, x64 | `MPSRecomp-windows-x86_64.zip` | a CPU with x86-64-v2 (AVX2 used when available), a Vulkan 1.3 graphics driver |
+   | Windows 10 / 11, x64 | `MPSRecomp-windows-x86_64.zip` | a CPU with x86-64-v2 (AVX2 used when available), an NVIDIA or AMD graphics card with a Vulkan 1.3 driver (Intel graphics are not supported yet) |
 
 2. **Unpack it and start `mpsrecomp.exe`.** Windows keeps everything in the unpacked folder, so put it somewhere
    writable (Documents or Desktop, not Program Files).
@@ -80,10 +80,11 @@ Standard font.
 ## Troubleshooting
 
 - **"vulkan-1.dll was not found", or "needs a graphics driver with Vulkan 1.3".** The game draws with Vulkan, which
-  comes with your graphics driver. Install the latest driver from [NVIDIA](https://www.nvidia.com/drivers),
-  [AMD](https://www.amd.com/support) or [Intel](https://www.intel.com/support) (the one from Windows Update or the PC
-  maker is often too old). Remote Desktop and most virtual machines have no Vulkan driver: start the game on the PC
-  itself.
+  comes with your graphics driver. Install the latest driver from [NVIDIA](https://www.nvidia.com/drivers) or
+  [AMD](https://www.amd.com/support) (the one from Windows Update or the PC maker is often too old). Remote Desktop and
+  most virtual machines have no Vulkan driver: start the game on the PC itself.
+- **Intel graphics (Arc and integrated) are not supported yet.** On an Intel Arc the game closes at the menu with
+  "sr failed: -4". We have no Intel card to test with; NVIDIA and AMD cards work.
 - **Setup says "a packed game".** It reads extracted folders only: extract the game's ExeFS and RomFS into one folder
   (see [Play it](#play-it)) and choose that folder.
 - **Setup says the game files are "version 1.0.0".** That is the game without its update: extract it again with the
