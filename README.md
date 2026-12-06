@@ -144,7 +144,7 @@ recompiler is a fork of [LAS Recomp](https://github.com/peiikai/LASRecomp) (MIT)
 ```sh
 tools/fetch_zig.sh && tools/fetch_deps.sh windows-x86_64                 # once: zig, SDL3 and shaderc for Windows
 make TARGET=windows-x86_64 DEPS=build/deps-windows-x86_64 all            # runtime (+ game code if generated/ exists)
-make venv && make mps DUMP=<folder with exefs/ and romfs/>              # setup + gen + build from your files
+make venv && make TARGET=windows-x86_64 DEPS=build/deps-windows-x86_64 mps DUMP=<folder with exefs/ and romfs/>   # setup + gen + build from your files
 ```
 
 The game code can also be built on the player's machine by the setup screen (`runtime/gamebuild.c`), as the package
