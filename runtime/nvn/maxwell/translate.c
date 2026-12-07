@@ -2390,7 +2390,9 @@ static ShaderInfo *glsl_finish(Ctx *c, bool any_branch, bool dbg) {
         // Binding 17 holds the address and the imported size instead (exec.c gmem_desc).
         sp(&s, "layout(std430, set = %d, binding = %d) readonly buffer GMemA { uvec2 gmem_a; uvec2 gmem_n; };\n", set,
            GMEM_BUFFER_INDEX);
-        sp(&s, "layout(buffer_reference, std430, buffer_reference_align = 4) buffer GMemW { uint w[]; };\n");
+        // (coherent in an interlock: the pixel's next fragment must see this one's writes, not a cached copy)
+        sp(&s, "layout(buffer_reference, std430, buffer_reference_align = 4) %sbuffer GMemW { uint w[]; };\n",
+           c->interlock ? "coherent " : "");
         sp(&s, "#define gmem_ GMemW(gmem_a)\n#define gmem_lim (uint64_t(gmem_n.y) << 32 | uint64_t(gmem_n.x))\n");
     } else if (info->uses_gmem)
         sp(&s, "layout(std430, set = %d, binding = %d) %sbuffer GMem { uint w[]; } gmem_;\n", set, GMEM_BUFFER_INDEX,
@@ -2422,7 +2424,8 @@ static ShaderInfo *glsl_finish(Ctx *c, bool any_branch, bool dbg) {
     for (int i = 0; i < info->ntex; i++) {
         ShaderTexture *t = &info->tex[i];
         if (t->storage) {  // (image_slot: RGBA16UI)
-            sp(&s, "layout(set = %d, binding = %d, rgba16ui) uniform uimage2D t%d;\n", set, 32 + i, i);
+            sp(&s, "layout(set = %d, binding = %d, rgba16ui) uniform %suimage2D t%d;\n", set, 32 + i,
+               c->interlock ? "coherent " : "", i);
             sp(&s, "ivec3 tsize%d(int l) { return ivec3(imageSize(t%d), 1); }\n", i, i);
             continue;
         }
