@@ -1,6 +1,8 @@
 # MPS Recomp
 
-<p align="center"><a href="https://recomplauncher.com/game/mpsrecomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a></p>
+> [!IMPORTANT]
+> **This project has ended.** It is no longer developed or supported. The code and releases stay here for reference.
+> For an active Mario Party Superstars recompilation, see [SuperstarsRecomp](https://github.com/Buguinha0202/SuperstarsRecomp).
 
 A native Windows port of **Mario Party Superstars** (v1.1.1 or v1.1.0, title 01006FE013472000), made by **static
 recompilation**. The game's AArch64 code (its executable and its 126 NROs) is translated to C ahead of time and
